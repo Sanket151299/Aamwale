@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Aamwale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <style>
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1.5rem;
+            font-family: inherit;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .payment-options {
+            margin-bottom: 2rem;
+        }
+        .radio-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+        }
+        .radio-group input {
+            margin-right: 1rem;
+        }
+        .radio-group:hover {
+            border-color: var(--color-orange);
+            background: #fffaf0;
+        }
+    </style>
+</head>
+<body>
+    <app-header></app-header>
+    
+    <main class="section-padding bg-off-white" style="min-height: 70vh; padding: 4rem 0;">
+        <div class="container">
+            <h1 class="section-title">Checkout</h1>
+            <div class="cart-layout">
+                <div class="cart-items">
+                    <h3 class="mb-4">Shipping Information</h3>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" required placeholder="+91">
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea class="form-control" rows="3" required placeholder="Flat, House no., Building, Company, Apartment"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Pincode</label>
+                            <input type="text" class="form-control" required placeholder="400001">
+                        </div>
+
+                        <h3 class="mb-4 mt-4" style="margin-top: 2rem;">Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="radio-group">
+                                <input type="radio" name="payment" value="upi" checked>
+                                <span>UPI (Google Pay, PhonePe, Paytm)</span>
+                            </label>
+                            <label class="radio-group">
+                                <input type="radio" name="payment" value="cod">
+                                <span>Cash on Delivery (COD)</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Place Order</button>
+                    </form>
+                </div>
+                <div class="cart-summary">
+                    <h3>Review Order</h3>
+                    <div id="checkout-items" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb;">
+                        <!-- Injected by script -->
+                    </div>
+                    <div class="summary-row"><span>Subtotal:</span> <span id="checkout-subtotal">₹0</span></div>
+                    <div class="summary-row"><span>Delivery:</span> <span>Free</span></div>
+                    <div class="summary-total" style="margin-bottom: 0;"><span>Total:</span> <span id="checkout-total">₹0</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <app-footer></app-footer>
+    <script src="js/cart.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = Cart.getItems();
+            if (items.length === 0) {
+                window.location.href = 'shop.html';
+            }
+            
+            const listEl = document.getElementById('checkout-items');
+            listEl.innerHTML = items.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span style="font-weight: 600;">₹${item.price * item.qty}</span>
+                </div>
+            `).join('');
+            
+            const total = Cart.getCartTotal();
+            document.getElementById('checkout-subtotal').textContent = '₹' + total;
+            document.getElementById('checkout-total').textContent = '₹' + total;
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                Cart.clear();
+                Cart.showToast('Order placed successfully! Redirecting...');
+                setTimeout(() => window.location.href = 'index.html', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

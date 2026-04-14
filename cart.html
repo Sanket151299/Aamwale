@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Aamwale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <app-header></app-header>
+    
+    <main class="section-padding bg-off-white" style="min-height: 70vh; padding: 4rem 0;">
+        <div class="container">
+            <h1 class="section-title">Your Cart</h1>
+            <div class="cart-layout">
+                <div class="cart-items" id="cart-container">
+                    <!-- Content injected by js/cart-page.js -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal:</span> <span id="cart-subtotal">₹0</span></div>
+                    <div class="summary-row"><span>Delivery:</span> <span>Free</span></div>
+                    <div class="summary-total"><span>Total:</span> <span id="cart-total">₹0</span></div>
+                    <a href="checkout.html" class="btn btn-primary w-100" id="checkout-btn">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <app-footer></app-footer>
+    <script src="js/cart.js"></script>
+    <script src="js/cart-page.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

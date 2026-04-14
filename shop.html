@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Premium Mangoes | Aamwale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <app-header></app-header>
+    
+    <main class="section-padding bg-off-white" style="min-height: 70vh;">
+        <div class="container">
+            <h1 class="section-title text-center">All Premium Mangoes</h1>
+            <div class="grid-3 product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="product.html?id=p1" class="product-image">
+                        <img src="images/devgad_alphonso_1776182187194.png" alt="Devgad Alphonso Mango">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Devgad Alphonso</h3>
+                        <p class="product-desc">Authentic, naturally ripened Devgad Hapus with thin skin and rich sweetness.</p>
+                        <div class="product-price">₹1,400 <span class="unit">/ dozen</span></div>
+                        <button class="btn btn-primary w-100" onclick="Cart.addItem({id:'p1', name:'Devgad Alphonso', price:1400, qty:1, image:'images/devgad_alphonso_1776182187194.png'})">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="product.html?id=p2" class="product-image">
+                        <img src="images/ratnagiri_alphonso_1776182205122.png" alt="Ratnagiri Alphonso Mango">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">Ratnagiri Alphonso</h3>
+                        <p class="product-desc">Famous Ratnagiri Hapus known for its mesmerizing aroma and golden flesh.</p>
+                        <div class="product-price">₹1,200 <span class="unit">/ dozen</span></div>
+                        <button class="btn btn-primary w-100" onclick="Cart.addItem({id:'p2', name:'Ratnagiri Alphonso', price:1200, qty:1, image:'images/ratnagiri_alphonso_1776182205122.png'})">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="product.html?id=p3" class="product-image">
+                        <img src="images/kesar_mango_1776182220520.png" alt="Kesar Mango">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">Gir Kesar Mango</h3>
+                        <p class="product-desc">Saffron-colored, extremely sweet and juicy mangoes perfect for Aamras.</p>
+                        <div class="product-price">₹900 <span class="unit">/ dozen</span></div>
+                        <button class="btn btn-primary w-100" onclick="Cart.addItem({id:'p3', name:'Gir Kesar Mango', price:900, qty:1, image:'images/kesar_mango_1776182220520.png'})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <app-footer></app-footer>
+    <script src="js/cart.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Product Detail Page Styles
+   ========================================================================== */
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    background: white;
+    padding: 3rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+}
+
+.product-gallery {
+    position: sticky;
+    top: 100px;
+}
+
+.product-gallery img {
+    border-radius: var(--border-radius-md);
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    background-color: #f9fafb;
+}
+
+.product-info-sec {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info-sec h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-orange);
+    font-weight: 500;
+}
+
+.product-price-large {
+    font-size: 2.25rem;
+    color: var(--color-mango);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.product-price-large span {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    font-weight: 400;
+}
+
+.product-desc-large {
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.product-meta {
+    margin-bottom: 2rem;
+}
+
+.product-meta p {
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.product-meta p strong {
+    color: var(--color-text-light);
+    width: 100px;
+    display: inline-block;
+}
+
+.badge {
+    background: #ecfdf5;
+    color: var(--color-green);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.add-to-cart-widget {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: auto;
+}
+
+.qty-select {
+    padding: 0.85rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: var(--border-radius-md);
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    background: white;
+}
+
+.qty-select:focus {
+    border-color: var(--color-orange);
+    outline: none;
+}
